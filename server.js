@@ -4,7 +4,7 @@ const TIMES=[["Siri","#d93a22"],["Onda","#0670b0"],["Sol","#a86400"],["Coqueiro"
 const PONTOS=[5,3,1], salas=new Map();
 function cartela(){
   const s=Array.from({length:40},(_,i)=>i+1),c=[];
-  while(c.length<24)c.push(s.splice(crypto.randomInt(s.length),1)[0]);
+  while(c.length<15)c.push(s.splice(crypto.randomInt(s.length),1)[0]);
   return c.sort((a,b)=>a-b);
 }
 function agir(d){
