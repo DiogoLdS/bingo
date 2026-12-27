@@ -3,8 +3,8 @@ const PAGINA=fs.readFileSync(path.join(__dirname,"index.html"));
 const TIMES=[["Siri","#d93a22"],["Onda","#0670b0"],["Sol","#a86400"],["Coqueiro","#1e7d4f"],["Concha","#a23b8f"],["Polvo","#5b4bb7"]];
 const PONTOS=[5,3,1], salas=new Map();
 function cartela(){
-  const s=Array.from({length:30},(_,i)=>i+1),c=[];
-  while(c.length<9)c.push(s.splice(crypto.randomInt(s.length),1)[0]);
+  const s=Array.from({length:40},(_,i)=>i+1),c=[];
+  while(c.length<24)c.push(s.splice(crypto.randomInt(s.length),1)[0]);
   return c.sort((a,b)=>a-b);
 }
 function agir(d){
@@ -33,7 +33,7 @@ function agir(d){
   const host=d.chave===s.chave, eu=s.jogadores.get(d.id);
   if(!host&&!eu)throw "Você saiu da sala";
   if(host){
-    const restam=Array.from({length:30},(_,i)=>i+1).filter(n=>!s.saidos.includes(n));
+    const restam=Array.from({length:40},(_,i)=>i+1).filter(n=>!s.saidos.includes(n));
     if(d.a==="sortear"&&restam.length&&s.vencedores.length<3)s.saidos.push(restam[crypto.randomInt(restam.length)]);
     if(d.a==="nova"){s.saidos=[];s.vencedores=[];s.rodada++;for(const j of s.jogadores.values())j.cartela=cartela();}
     if(d.a==="ponto"&&s.times[d.time])s.times[d.time].pontos+=d.v>0?1:-1;
